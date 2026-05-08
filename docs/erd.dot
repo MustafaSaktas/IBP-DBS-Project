@@ -1,0 +1,44 @@
+digraph ERD {
+  graph [rankdir=LR, splines=ortho, nodesep=0.6, ranksep=1.0];
+  node [shape=record, fontsize=10, fontname="Arial"];
+  edge [fontsize=9, fontname="Arial"];
+
+  Musteri [label="{MUSTERI|PK musteri_id\lad\lsoyad\lemail\ltelefon\lsifre_hash\ladres\lmusteri_tipi\lkayit_tarihi\l}"];
+  Bireysel [label="{BIREYSEL_MUSTERI|PK/FK musteri_id\ltc_no\l}"];
+  Kurumsal [label="{KURUMSAL_MUSTERI|PK/FK musteri_id\lfirma_unvani\lvergi_no\lvergi_dairesi\liskonto_orani\l}"];
+  Kategori [label="{KATEGORI|PK kategori_id\lkategori_adi\lFK ust_kategori_id\l}"];
+  Marka [label="{MARKA|PK marka_id\lmarka_adi\laciklama\l}"];
+  Urun [label="{URUN|PK urun_id\lFK kategori_id\lFK marka_id\lurun_adi\ltemel_fiyat\lteknik_ozellik\laktif_mi\l}"];
+  Varyasyon [label="{URUN_VARYASYON|PK varyasyon_id\lFK urun_id\lvaryasyon_adi\lrenk\lebat\lagirlik\lfiyat\lstok_kodu\l}"];
+  Stok [label="{STOK|PK stok_id\lFK varyasyon_id\lstok_miktari\lkritik_stok_miktari\l}"];
+  Sepet [label="{SEPET|PK sepet_id\lFK musteri_id\lolusturma_tarihi\ldurum\l}"];
+  SepetDetay [label="{SEPET_DETAY|PK sepet_detay_id\lFK sepet_id\lFK varyasyon_id\ladet\l}"];
+  Siparis [label="{SIPARIS|PK siparis_id\lFK musteri_id\lsiparis_tarihi\lsiparis_durumu\ltoplam_tutar\l}"];
+  SiparisDetay [label="{SIPARIS_DETAY|PK siparis_detay_id\lFK siparis_id\lFK varyasyon_id\ladet\lbirim_fiyat\lara_toplam\l}"];
+  Odeme [label="{ODEME|PK odeme_id\lFK siparis_id\lodeme_tipi\lodeme_durumu\ltaksit_sayisi\lodeme_tutari\l}"];
+  Kargo [label="{KARGO|PK kargo_id\lFK siparis_id\lkargo_firmasi\ltakip_no\lkargo_durumu\l}"];
+  Teklif [label="{TEKLIF_TALEBI|PK teklif_id\lFK musteri_id\lteklif_tarihi\lteklif_durumu\laciklama\l}"];
+  TeklifDetay [label="{TEKLIF_DETAY|PK teklif_detay_id\lFK teklif_id\lFK varyasyon_id\ladet\ltalep_notu\l}"];
+  Dokuman [label="{URUN_DOKUMAN|PK dokuman_id\lFK urun_id\ldokuman_adi\ldosya_yolu\ldokuman_tipi\l}"];
+  Yonetici [label="{YONETICI|PK yonetici_id\lad\lsoyad\lemail\lsifre_hash\lrol\l}"];
+
+  Musteri -> Bireysel [label="1:0..1"];
+  Musteri -> Kurumsal [label="1:0..1"];
+  Kategori -> Kategori [label="1:N ust-alt"];
+  Kategori -> Urun [label="1:N"];
+  Marka -> Urun [label="1:N"];
+  Urun -> Varyasyon [label="1:N"];
+  Varyasyon -> Stok [label="1:1"];
+  Musteri -> Sepet [label="1:N"];
+  Sepet -> SepetDetay [label="1:N"];
+  Varyasyon -> SepetDetay [label="1:N"];
+  Musteri -> Siparis [label="1:N"];
+  Siparis -> SiparisDetay [label="1:N"];
+  Varyasyon -> SiparisDetay [label="1:N"];
+  Siparis -> Odeme [label="1:1"];
+  Siparis -> Kargo [label="1:1"];
+  Musteri -> Teklif [label="1:N"];
+  Teklif -> TeklifDetay [label="1:N"];
+  Varyasyon -> TeklifDetay [label="1:N"];
+  Urun -> Dokuman [label="1:N"];
+}
